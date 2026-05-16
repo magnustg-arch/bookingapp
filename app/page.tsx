@@ -1,101 +1,91 @@
+import Link from "next/link";
 import Image from "next/image";
+
+const rooms = [
+  {
+    id: "standard",
+    name: "Standardrom",
+    description: "Koselig rom med dobbeltseng, bad og utsikt over hagen.",
+    price: 990,
+    image: "https://bremangerland.no/wp-content/uploads/2021/05/Reidarbua_0523-15-1024x683.jpg",
+  },
+  {
+    id: "deluxe",
+    name: "Deluxerom",
+    description: "Romsleg rom med kingsize-seng, badekar og balkong.",
+    price: 1490,
+    image: "https://bremangerland.no/wp-content/uploads/2024/05/DSC01531-scaled.jpg",
+  },
+  {
+    id: "suite",
+    name: "Suite",
+    description: "Luksuriøs suite med stue, jacuzzi og panoramautsikt.",
+    price: 2490,
+    image: "https://bremangerland.no/wp-content/uploads/2024/05/DSC01880-scaled.jpg",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
+    <main className="min-h-screen bg-stone-50">
+      {/* Hero */}
+      <div className="relative h-72 w-full">
         <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
+          src="https://bremangerland.no/wp-content/uploads/2024/05/DSC00305-scaled.jpg"
+          alt="Reidarbua ved fjorden"
+          fill
+          className="object-cover"
           priority
         />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white text-center px-4">
+          <h1 className="text-4xl font-bold mb-2">Reidarbua</h1>
+          <p className="text-lg opacity-90">Unike naustpods ved fjorden i Bremanger</p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+
+      {/* Rooms */}
+      <div className="max-w-5xl mx-auto px-4 py-14">
+        <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
+          Vel ditt rom
+        </h2>
+
+        <div className="grid gap-8 md:grid-cols-3 mb-12">
+          {rooms.map((room) => (
+            <div
+              key={room.id}
+              className="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col"
+            >
+              <div className="relative h-48">
+                <Image
+                  src={room.image}
+                  alt={room.name}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <div className="p-5 flex flex-col gap-2 flex-1">
+                <h3 className="text-lg font-semibold text-gray-900">
+                  {room.name}
+                </h3>
+                <p className="text-gray-500 text-sm flex-1">{room.description}</p>
+                <p className="text-2xl font-bold text-blue-700 mt-2">
+                  {room.price} kr
+                  <span className="text-sm font-normal text-gray-400"> /natt</span>
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center">
+          <Link
+            href="/book"
+            className="inline-block px-10 py-4 bg-blue-700 text-white rounded-xl text-lg font-semibold hover:bg-blue-800 transition-colors shadow"
+          >
+            Book no
+          </Link>
+        </div>
+      </div>
+    </main>
   );
 }
